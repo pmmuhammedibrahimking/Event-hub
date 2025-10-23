@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Manage Your Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ffcc00;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--light-gray);
+            border-radius: 30px;
+            padding: 0.5rem 1rem;
+            width: 300px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            padding: 0.5rem;
+        }
+
+        .search-bar i {
+            color: var(--gray);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #3aa8d0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        /* Events Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-date {
+            display: inline-block;
+            background: var(--light);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .event-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-location {
+            display: flex;
+            align-items: center;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .event-location i {
+            margin-right: 5px;
+        }
+
+        .event-description {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .event-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .modal-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .search-bar {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                margin-top: 1rem;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .search-bar {
+                width: 100%;
+                margin-top: 1rem;
+                order: 3;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filter-group {
+                min-width: 100%;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-3 {
+            margin-bottom: 1rem;
+        }
+
+        .mt-3 {
+            margin-top: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>EventHub</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="active" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="events">Events</a></li>
+                    <li><a href="#" data-page="create">Create Event</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                </ul>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search events...">
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Discover Amazing Events</h1>
+                    <p>Find, create, and manage events all in one place. From workshops to concerts, we've got you covered.</p>
+                    <a href="#" class="btn" data-page="events">Explore Events</a>
+                </div>
+            </div>
+
+            <div class="container">
+                <h2 class="section-title">Featured Events</h2>
+                <div class="events-grid" id="featured-events">
+                    <!-- Featured events will be loaded here -->
+                </div>
+
+                <h2 class="section-title">Upcoming Events</h2>
+                <div class="events-grid" id="upcoming-events">
+                    <!-- Upcoming events will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Page -->
+        <section id="events-page" class="page hidden">
+            <div class="container">
+                <h2 class="section-title">All Events</h2>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="category-filter">Category</label>
+                        <select id="category-filter" class="form-control">
+                            <option value="all">All Categories</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="seminar">Seminar</option>
+                            <option value="concert">Concert</option>
+                            <option value="conference">Conference</option>
+                            <option value="networking">Networking</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="date-filter">Date</label>
+                        <input type="date" id="date-filter" class="form-control">
+                    </div>
+                    <div class="filter-group">
+                        <label for="location-filter">Location</label>
+                        <input type="text" id="location-filter" class="form-control" placeholder="Filter by location">
+                    </div>
+                </div>
+
+                <div class="events-grid" id="all-events">
+                    <!-- All events will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Event Page -->
+        <section id="create-page" class="page hidden">
+            <div class="container">
+                <h2 class="section-title">Create New Event</h2>
+                
+                <div class="form-container">
+                    <form id="event-form">
+                        <div class="form-group">
+                            <label for="event-name">Event Name *</label>
+                            <input type="text" id="event-name" class="form-control" required>
+                            <div class="error-message" id="name-error">Event name is required</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-date">Date & Time *</label>
+                            <input type="datetime-local" id="event-date" class="form-control" required>
+                            <div class="error-message" id="date-error">Date and time are required</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-location">Location *</label>
+                            <input type="text" id="event-location" class="form-control" required>
+                            <div class="error-message" id="location-error">Location is required</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-category">Category *</label>
+                            <select id="event-category" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="seminar">Seminar</option>
+                                <option value="concert">Concert</option>
+                                <option value="conference">Conference</option>
+                                <option value="networking">Networking</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="error-message" id="category-error">Category is required</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-description">Description *</label>
+                            <textarea id="event-description" class="form-control" required></textarea>
+                            <div class="error-message" id="description-error">Description is required</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="organizer-name">Organizer Name *</label>
+                            <input type="text" id="organizer-name" class="form-control" required>
+                            <div class="error-message" id="organizer-error">Organizer name is required</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-image">Event Image URL</label>
+                            <input type="url" id="event-image" class="form-control" placeholder="https://example.com/image.jpg">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Create Event</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact-page" class="page hidden">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                
+                <div class="form-container">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Event Details Modal -->
+    <div class="modal" id="event-modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-event-title">Event Title</h2>
+                <div class="event-date" id="modal-event-date">Date</div>
+            </div>
+            <div class="modal-body">
+                <div class="event-location mb-3">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="modal-event-location">Location</span>
+                </div>
+                <div class="event-organizer mb-3">
+                    <strong>Organizer:</strong> <span id="modal-event-organizer">Organizer Name</span>
+                </div>
+                <div class="event-category mb-3">
+                    <strong>Category:</strong> <span id="modal-event-category">Category</span>
+                </div>
+                <div class="event-description-full">
+                    <p id="modal-event-description">Event description goes here...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="register-btn">Register for Event</button>
+                <button class="btn btn-primary" id="interested-btn">I'm Interested</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EventHub</h3>
+                    <p>Your one-stop solution for discovering, creating, and managing events of all types.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="events">Events</a></li>
+                        <li><a href="#" data-page="create">Create Event</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Event Street, City, Country</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope"></i> info@eventhub.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 EventHub. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample event data
+        const sampleEvents = [
+            {
+                id: 1,
+                name: "Web Development Workshop",
+                date: "2023-12-15T10:00",
+                location: "Tech Hub, Downtown",
+                category: "workshop",
+                description: "Learn the latest web development technologies and best practices in this hands-on workshop.",
+                organizer: "Tech Academy",
+                image: "https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: true
+            },
+            {
+                id: 2,
+                name: "Annual Music Festival",
+                date: "2023-12-20T18:00",
+                location: "City Park Amphitheater",
+                category: "concert",
+                description: "Join us for a night of amazing music with performances from top artists and local bands.",
+                organizer: "City Events Committee",
+                image: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: true
+            },
+            {
+                id: 3,
+                name: "Business Leadership Conference",
+                date: "2023-12-10T09:00",
+                location: "Grand Convention Center",
+                category: "conference",
+                description: "Network with industry leaders and learn strategies for effective business leadership.",
+                organizer: "Business Leaders Association",
+                image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: false
+            },
+            {
+                id: 4,
+                name: "Digital Marketing Seminar",
+                date: "2023-12-05T14:00",
+                location: "Innovation Center",
+                category: "seminar",
+                description: "Discover the latest trends and strategies in digital marketing from industry experts.",
+                organizer: "Marketing Pros",
+                image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                featured: false
+            }
+        ];
+
+        // DOM Elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinksContainer = document.querySelector('.nav-links');
+        const searchInput = document.getElementById('search-input');
+        const eventForm = document.getElementById('event-form');
+        const contactForm = document.getElementById('contact-form');
+        const eventModal = document.getElementById('event-modal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const registerBtn = document.getElementById('register-btn');
+        const interestedBtn = document.getElementById('interested-btn');
+        const categoryFilter = document.getElementById('category-filter');
+        const dateFilter = document.getElementById('date-filter');
+        const locationFilter = document.getElementById('location-filter');
+
+        // Initialize events from localStorage or use sample data
+        let events = JSON.parse(localStorage.getItem('events')) || sampleEvents;
+
+        // Initialize the app
+        function init() {
+            // Load events on home page
+            displayFeaturedEvents();
+            displayUpcomingEvents();
+            
+            // Load events on events page
+            displayAllEvents();
+            
+            // Set up event listeners
+            setupEventListeners();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page') + '-page';
+                    showPage(pageId);
+                    
+                    // Update active nav link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navLinksContainer.classList.remove('show');
+                });
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinksContainer.classList.toggle('show');
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', handleSearch);
+
+            // Event form submission
+            eventForm.addEventListener('submit', handleEventCreation);
+
+            // Contact form submission
+            contactForm.addEventListener('submit', handleContactForm);
+
+            // Modal controls
+            closeModalBtn.addEventListener('click', () => {
+                eventModal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === eventModal) {
+                    eventModal.style.display = 'none';
+                }
+            });
+
+            // Event registration and interest
+            registerBtn.addEventListener('click', handleRegistration);
+            interestedBtn.addEventListener('click', handleInterest);
+
+            // Filter events
+            categoryFilter.addEventListener('change', filterEvents);
+            dateFilter.addEventListener('change', filterEvents);
+            locationFilter.addEventListener('input', filterEvents);
+        }
+
+        // Show specific page and hide others
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.add('hidden');
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.remove('hidden');
+            document.getElementById(pageId).classList.add('active');
+            
+            // Refresh events if needed
+            if (pageId === 'home-page') {
+                displayFeaturedEvents();
+                displayUpcomingEvents();
+            } else if (pageId === 'events-page') {
+                displayAllEvents();
+            }
+        }
+
+        // Display featured events on home page
+        function displayFeaturedEvents() {
+            const featuredContainer = document.getElementById('featured-events');
+            const featuredEvents = events.filter(event => event.featured);
+            
+            featuredContainer.innerHTML = '';
+            
+            if (featuredEvents.length === 0) {
+                featuredContainer.innerHTML = '<p class="text-center">No featured events available.</p>';
+                return;
+            }
+            
+            featuredEvents.forEach(event => {
+                featuredContainer.appendChild(createEventCard(event));
+            });
+        }
+
+        // Display upcoming events on home page
+        function displayUpcomingEvents() {
+            const upcomingContainer = document.getElementById('upcoming-events');
+            const now = new Date();
+            const upcomingEvents = events.filter(event => new Date(event.date) > now);
+            
+            upcomingContainer.innerHTML = '';
+            
+            if (upcomingEvents.length === 0) {
+                upcomingContainer.innerHTML = '<p class="text-center">No upcoming events available.</p>';
+                return;
+            }
+            
+            // Sort by date (closest first)
+            upcomingEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            // Show only the next 6 events
+            const eventsToShow = upcomingEvents.slice(0, 6);
+            
+            eventsToShow.forEach(event => {
+                upcomingContainer.appendChild(createEventCard(event));
+            });
+        }
+
+        // Display all events on events page
+        function displayAllEvents(filteredEvents = null) {
+            const allEventsContainer = document.getElementById('all-events');
+            const eventsToDisplay = filteredEvents || events;
+            
+            allEventsContainer.innerHTML = '';
+            
+            if (eventsToDisplay.length === 0) {
+                allEventsContainer.innerHTML = '<p class="text-center">No events found matching your criteria.</p>';
+                return;
+            }
+            
+            // Sort by date (closest first)
+            const sortedEvents = [...eventsToDisplay].sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            sortedEvents.forEach(event => {
+                allEventsContainer.appendChild(createEventCard(event));
+            });
+        }
+
+        // Create event card element
+        function createEventCard(event) {
+            const card = document.createElement('div');
+            card.className = 'event-card';
+            card.dataset.id = event.id;
+            
+            const eventDate = new Date(event.date);
+            const formattedDate = eventDate.toLocaleDateString('en-US', { 
+                weekday: 'short', 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+            const formattedTime = eventDate.toLocaleTimeString('en-US', { 
+                hour: 'numeric', 
+                minute: '2-digit' 
+            });
+            
+            card.innerHTML = `
+                <div class="event-image" style="background-image: url('${event.image || 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}')"></div>
+                <div class="event-content">
+                    <div class="event-date">${formattedDate} • ${formattedTime}</div>
+                    <h3 class="event-title">${event.name}</h3>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${event.location}</span>
+                    </div>
+                    <p class="event-description">${event.description}</p>
+                    <div class="event-actions">
+                        <button class="btn btn-outline view-details">View Details</button>
+                        <button class="btn interested-btn">Interested</button>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners to buttons
+            card.querySelector('.view-details').addEventListener('click', () => showEventDetails(event.id));
+            card.querySelector('.interested-btn').addEventListener('click', () => markInterest(event.id));
+            
+            return card;
+        }
+
+        // Show event details in modal
+        function showEventDetails(eventId) {
+            const event = events.find(e => e.id === eventId);
+            if (!event) return;
+            
+            const eventDate = new Date(event.date);
+            const formattedDate = eventDate.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                month: 'long', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+            const formattedTime = eventDate.toLocaleTimeString('en-US', { 
+                hour: 'numeric', 
+                minute: '2-digit' 
+            });
+            
+            document.getElementById('modal-event-title').textContent = event.name;
+            document.getElementById('modal-event-date').textContent = `${formattedDate} at ${formattedTime}`;
+            document.getElementById('modal-event-location').textContent = event.location;
+            document.getElementById('modal-event-organizer').textContent = event.organizer;
+            document.getElementById('modal-event-category').textContent = event.category.charAt(0).toUpperCase() + event.category.slice(1);
+            document.getElementById('modal-event-description').textContent = event.description;
+            
+            // Store current event ID for registration/interest
+            registerBtn.dataset.eventId = eventId;
+            interestedBtn.dataset.eventId = eventId;
+            
+            eventModal.style.display = 'flex';
+        }
+
+        // Handle event creation
+        function handleEventCreation(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!validateEventForm()) return;
+            
+            // Create new event
+            const newEvent = {
+                id: Date.now(), // Simple ID generation
+                name: document.getElementById('event-name').value,
+                date: document.getElementById('event-date').value,
+                location: document.getElementById('event-location').value,
+                category: document.getElementById('event-category').value,
+                description: document.getElementById('event-description').value,
+                organizer: document.getElementById('organizer-name').value,
+                image: document.getElementById('event-image').value || null,
+                featured: false
+            };
+            
+            // Add to events array
+            events.push(newEvent);
+            
+            // Save to localStorage
+            localStorage.setItem('events', JSON.stringify(events));
+            
+            // Reset form
+            eventForm.reset();
+            
+            // Show success message
+            alert('Event created successfully!');
+            
+            // Redirect to events page
+            showPage('events-page');
+            navLinks.forEach(l => {
+                l.classList.remove('active');
+                if (l.getAttribute('data-page') === 'events') {
+                    l.classList.add('active');
+                }
+            });
+        }
+
+        // Validate event form
+        function validateEventForm() {
+            let isValid = true;
+            const fields = [
+                { id: 'event-name', errorId: 'name-error' },
+                { id: 'event-date', errorId: 'date-error' },
+                { id: 'event-location', errorId: 'location-error' },
+                { id: 'event-category', errorId: 'category-error' },
+                { id: 'event-description', errorId: 'description-error' },
+                { id: 'organizer-name', errorId: 'organizer-error' }
+            ];
+            
+            fields.forEach(field => {
+                const input = document.getElementById(field.id);
+                const error = document.getElementById(field.errorId);
+                
+                if (!input.value.trim()) {
+                    error.style.display = 'block';
+                    isValid = false;
+                } else {
+                    error.style.display = 'none';
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Handle contact form submission
+        function handleContactForm(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            contactForm.reset();
+        }
+
+        // Handle event registration
+        function handleRegistration() {
+            const eventId = parseInt(registerBtn.dataset.eventId);
+            alert(`Thank you for registering for this event! We'll send you more details soon.`);
+            eventModal.style.display = 'none';
+        }
+
+        // Handle interest in event
+        function handleInterest() {
+            const eventId = parseInt(interestedBtn.dataset.eventId);
+            alert(`We've noted your interest in this event!`);
+            eventModal.style.display = 'none';
+        }
+
+        // Mark interest from event card
+        function markInterest(eventId) {
+            alert(`We've noted your interest in this event!`);
+        }
+
+        // Handle search functionality
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase();
+            
+            if (query.length < 2) {
+                // If search query is too short, show all events
+                if (document.getElementById('events-page').classList.contains('active')) {
+                    displayAllEvents();
+                }
+                return;
+            }
+            
+            const filteredEvents = events.filter(event => 
+                event.name.toLowerCase().includes(query) || 
+                event.description.toLowerCase().includes(query) ||
+                event.category.toLowerCase().includes(query) ||
+                event.location.toLowerCase().includes(query)
+            );
+            
+            // Update display based on current page
+            if (document.getElementById('home-page').classList.contains('active')) {
+                // For home page, we'd need to update both featured and upcoming
+                // For simplicity, we'll just redirect to events page with filtered results
+                showPage('events-page');
+                navLinks.forEach(l => {
+                    l.classList.remove('active');
+                    if (l.getAttribute('data-page') === 'events') {
+                        l.classList.add('active');
+                    }
+                });
+                displayAllEvents(filteredEvents);
+            } else if (document.getElementById('events-page').classList.contains('active')) {
+                displayAllEvents(filteredEvents);
+            }
+        }
+
+        // Filter events based on selected criteria
+        function filterEvents() {
+            const category = categoryFilter.value;
+            const date = dateFilter.value;
+            const location = locationFilter.value.toLowerCase();
+            
+            let filteredEvents = events;
+            
+            // Filter by category
+            if (category !== 'all') {
+                filteredEvents = filteredEvents.filter(event => event.category === category);
+            }
+            
+            // Filter by date
+            if (date) {
+                filteredEvents = filteredEvents.filter(event => {
+                    const eventDate = new Date(event.date).toISOString().split('T')[0];
+                    return eventDate === date;
+                });
+            }
+            
+            // Filter by location
+            if (location) {
+                filteredEvents = filteredEvents.filter(event => 
+                    event.location.toLowerCase().includes(location)
+                );
+            }
+            
+            displayAllEvents(filteredEvents);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
